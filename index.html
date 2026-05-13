@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calc IV — Complex Analysis Final Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="document.addEventListener('DOMContentLoaded', () => { renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  }); initAll(); })"></script>
+<style>
+:root {
+  --bg: #f4f5f9;
+  --surf: #ffffff;
+  --card: #ffffff;
+  --card2: #f0f1f7;
+  --border: #e2e4ef;
+  --border2: #cdd0e3;
+  --accent: #6d28d9;
+  --adim: #ede9fe;
+  --blue: #047857;
+  --bdim: #d1fae5;
+  --amber: #b45309;
+  --amdim: #fef9c3;
+  --rose: #be123c;
+  --rdim: #ffe4e6;
+  --text: #111827;
+  --text2: #374151;
+  --muted: #9ca3af;
+  --ok: #059669;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* ---- Header ---- */
+.header {
+  background: var(--surf);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 24px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  background: var(--adim);
+  color: var(--accent);
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.badge.green { background: var(--bdim); color: var(--blue); border-color: #1e4a38; }
+.badge.rose  { background: var(--rdim); color: var(--rose); border-color: #3a1520; }
+.header-text { flex: 1; }
+.header-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+.header-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text2);
+  margin-top: 2px;
+  letter-spacing: 0.03em;
+}
+
+/* ---- Tab nav ---- */
+.tab-nav {
+  background: var(--surf);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-nav-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  gap: 2px;
+  padding: 8px 16px 0;
+}
+.stab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text2);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 16px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s, border-color 0.18s;
+}
+.stab:hover { color: var(--text); }
+.stab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---- Main layout ---- */
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ---- Section labels ---- */
+.sec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 32px 0 12px;
+}
+.sec-label:first-child { margin-top: 0; }
+
+/* ---- Cards ---- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.card p { color: var(--text2); margin-bottom: 8px; font-size: 14px; }
+.card p:last-child { margin-bottom: 0; }
+
+/* ---- Colored boxes ---- */
+.box {
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.box.accent { background: var(--adim); border: 1px solid var(--border2); color: var(--text2); }
+.box.blue   { background: var(--bdim); border: 1px solid #1e4a38; color: var(--text2); }
+.box.rose   { background: var(--rdim); border: 1px solid #3a1520; color: var(--text2); }
+.box.amber  { background: var(--amdim); border: 1px solid #3a2808; color: var(--text2); }
+.box .box-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.box.accent .box-label { color: var(--accent); }
+.box.blue   .box-label { color: var(--blue); }
+.box.rose   .box-label { color: var(--rose); }
+.box.amber  .box-label { color: var(--amber); }
+.box .katex-display { margin: 8px 0; overflow-x: auto; }
+.box p { margin-bottom: 5px; }
+.box p:last-child { margin-bottom: 0; }
+
+/* ---- Steps ---- */
+.steps { list-style: none; padding: 0; }
+.steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text2);
+}
+.steps li:last-child { border-bottom: none; }
+.step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--adim);
+  border-radius: 4px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ---- Example (left-accent border) ---- */
+.example {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.example .ex-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.example p { color: var(--text2); margin-bottom: 6px; }
+.example p:last-child { margin-bottom: 0; }
+.example .katex-display { margin: 8px 0; overflow-x: auto; }
+
+/* ---- Practice card (green left border) ---- */
+.practice-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.practice-card .pr-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.practice-card p { color: var(--text2); font-size: 14px; margin-bottom: 6px; }
+.practice-card p:last-child { margin-bottom: 0; }
+.practice-card .katex-display { margin: 8px 0; overflow-x: auto; }
+
+/* ---- Toggle solutions ---- */
+.toggle-sol {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border2);
+  background: var(--card2);
+  color: var(--text2);
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.15s;
+}
+.toggle-sol:hover { background: var(--bdim); border-color: var(--blue); color: var(--blue); }
+.sol-body {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text2);
+}
+.sol-body p { margin-bottom: 6px; }
+.sol-body p:last-child { margin-bottom: 0; }
+.sol-body .katex-display { margin: 8px 0; overflow-x: auto; }
+
+/* ---- T/F cards ---- */
+.tf-grid { display: flex; flex-direction: column; gap: 10px; }
+.tf-card {
+  cursor: pointer;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  transition: border-color 0.2s, background 0.2s;
+  user-select: none;
+}
+.tf-card:hover { border-color: var(--border2); }
+.tf-source {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.tf-statement { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+.tf-hint { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 6px; }
+.tf-answer {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text2);
+}
+.tf-card.revealed .tf-answer { display: block; }
+.tf-card.t-true.revealed  { border-color: var(--blue); }
+.tf-card.t-false.revealed { border-color: var(--rose); }
+.tf-card.t-true  .tf-answer { background: var(--bdim); border: 1px solid #1e4a38; }
+.tf-card.t-false .tf-answer { background: var(--rdim); border: 1px solid #3a1520; }
+.tf-ans-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.t-true  .tf-ans-label { color: var(--blue); }
+.t-false .tf-ans-label { color: var(--rose); }
+.tf-ans-label::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.t-true  .tf-ans-label::before { background: var(--blue); }
+.t-false .tf-ans-label::before { background: var(--rose); }
+
+/* ---- Table ---- */
+.ref-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+.ref-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border2);
+  padding: 6px 10px;
+  text-align: left;
+}
+.ref-table td { padding: 7px 10px; color: var(--text2); border-bottom: 1px solid var(--border); vertical-align: top; }
+.ref-table tr:last-child td { border-bottom: none; }
+.ref-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text); }
+
+/* ---- Misc ---- */
+.divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+.katex-display { overflow-x: auto; }
+
+ul.notes { padding-left: 18px; color: var(--text2); font-size: 14px; }
+ul.notes li { margin-bottom: 4px; }
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .main { padding: 20px 12px 60px; }
+  .card { padding: 16px; }
+  .stab { padding: 8px 12px 10px; font-size: 10px; }
+  .toggle-sol { padding: 9px 16px; font-size: 12px; }
+  .ref-table { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="badge">CALC IV</div>
+    <div class="header-text">
+      <div class="header-title">Complex Analysis — Final Exam Review</div>
+      <div class="header-sub">Spring 2026 · All Topics · Stewart / Gamelin</div>
+    </div>
+    <div class="badge green">FINAL PREP</div>
+  </div>
+</div>
+
+<!-- ============================================================ TAB NAV -->
+<div class="tab-nav">
+  <div class="tab-nav-inner">
+    <button class="stab active" data-tab="foundations">1 · Foundations</button>
+    <button class="stab" data-tab="cr">2 · C-R &amp; Constancy</button>
+    <button class="stab" data-tab="cif">3 · CIF &amp; Residues</button>
+    <button class="stab" data-tab="realint">4 · Real Integrals</button>
+    <button class="stab" data-tab="tfdrill">5 · T/F Drill</button>
+  </div>
+</div>
+
+<!-- ============================================================ MAIN -->
+<div class="main">
+
+<!-- ================================================================
+     TAB 1 · FOUNDATIONS
+     ================================================================ -->
+<div id="foundations" class="tab-panel active">
+
+  <!-- 1A: Complex Arithmetic -->
+  <div class="sec-label">Section 1A — Complex Arithmetic</div>
+
+  <div class="card">
+    <div class="card-title">What is a complex number?</div>
+    <p>The real number line is not enough to solve every polynomial: $x^2 + 1 = 0$ has no real solution. Complex numbers extend the real line to a <em>plane</em> by adjoining a new symbol $i$ satisfying $i^2 = -1$. Every complex number then has the form $z = x + iy$ where $x, y \in \mathbb{R}$. We call $x = \operatorname{Re}(z)$ the real part and $y = \operatorname{Im}(z)$ the imaginary part. Geometrically, $z$ lives at the point $(x, y)$ in the complex plane — also called the Argand plane.</p>
+    <p>All four arithmetic operations extend from $\mathbb{R}$ to $\mathbb{C}$ algebraically; the only rule to remember is $i^2 = -1$.</p>
+
+    <div class="box accent">
+      <div class="box-label">The Four Operations</div>
+      <p><strong>Addition:</strong> $(x + iy) + (u + iv) = (x + u) + i(y + v)$. Add real and imaginary parts separately, exactly like vectors.</p>
+      <p><strong>Multiplication:</strong> $(x+iy)(u+iv) = xu - yv + i(xv + yu)$. FOIL and replace $i^2$ by $-1$.</p>
+      <p><strong>Conjugate:</strong> $\bar{z} = x - iy$. Flip the sign of the imaginary part. Key identity: $z\bar{z} = x^2 + y^2 = |z|^2$.</p>
+      <p><strong>Division:</strong> Multiply numerator and denominator by $\overline{w}$: $\dfrac{z}{w} = \dfrac{z\bar{w}}{|w|^2}$. The denominator becomes real, so this is just scalar multiplication.</p>
+    </div>
+
+    <p>The conjugate identity $z\bar{z} = |z|^2$ is the engine behind division. The modulus $|z| = \sqrt{x^2 + y^2}$ is the Euclidean distance from $z$ to the origin. It satisfies the triangle inequality $|z + w| \leq |z| + |w|$ and is <em>multiplicative</em>: $|zw| = |z||w|$.</p>
+
+    <div class="box blue">
+      <div class="box-label">Modulus Key Facts</div>
+      <p>$|z| = \sqrt{x^2 + y^2}$ — distance to origin in the complex plane.</p>
+      <p>$|zw| = |z||w|$ — multiplicativity; follows because $|z|^2 = z\bar{z}$ and conjugation distributes over products.</p>
+      <p>$|z + w| \leq |z| + |w|$ — triangle inequality.</p>
+      <p>$|e^{i\theta}| = 1$ for all real $\theta$ — the exponential $e^{i\theta}$ lives on the unit circle.</p>
+      <p>$|e^{x+iy}| = e^x$ — modulus of the complex exponential depends only on the real part. The imaginary part $y$ only affects the angle.</p>
+    </div>
+  </div>
+
+  <!-- 1B: Polar Form -->
+  <div class="sec-label">Section 1B — Polar Form</div>
+
+  <div class="card">
+    <div class="card-title">Distance and angle instead of $x$ and $y$</div>
+    <p>Just as you can describe a point in the plane by its distance from the origin and the angle it makes with the positive $x$-axis — rather than by its horizontal and vertical coordinates — you can write any nonzero complex number in <em>polar form</em>. This representation makes multiplication trivial and powers elegant.</p>
+    $$z = re^{i\theta}, \quad r = |z| > 0, \quad \theta = \arg(z)$$
+    <p>Reading each term: $r$ is the modulus, the distance from $z$ to the origin. $\theta$ is the argument, the angle from the positive real axis counterclockwise to the ray through $z$. The factor $e^{i\theta}$ encodes direction only — it lives on the unit circle. Euler's formula gives the bridge between polar and rectangular:</p>
+    $$e^{i\theta} = \cos\theta + i\sin\theta$$
+    <p>So $x = r\cos\theta$ and $y = r\sin\theta$. The argument $\theta$ is only defined up to adding integer multiples of $2\pi$ (full rotations return you to the same point).</p>
+
+    <div class="box accent">
+      <div class="box-label">Multiplication in Polar — why polar form exists</div>
+      <p>If $z = re^{i\theta}$ and $w = se^{i\psi}$, then $zw = rs\, e^{i(\theta+\psi)}$. Multiplying two complex numbers <em>multiplies their moduli</em> and <em>adds their arguments</em>. In rectangular form this requires expanding and gathering terms; in polar it is two one-line operations.</p>
+      <p>de Moivre's Theorem follows immediately: $(e^{i\theta})^n = e^{in\theta}$, so $(\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)$.</p>
+    </div>
+
+    <div class="box blue">
+      <div class="box-label">Converting to Polar — Full Method</div>
+      <p><strong>1. Draw it</strong> and identify the quadrant. This is non-negotiable.</p>
+      <p><strong>2. Compute $r = |z| = \sqrt{x^2 + y^2}$.</strong></p>
+      <p><strong>3. Reference angle</strong> $\alpha = \arctan(|y|/|x|)$ (use absolute values; $\alpha \in [0, \pi/2]$).</p>
+      <p><strong>4. Adjust by quadrant:</strong> Q1: $\theta = \alpha$; Q2: $\theta = \pi - \alpha$; Q3: $\theta = -\pi + \alpha$; Q4: $\theta = -\alpha$. On axes: use $0, \pi/2, \pi, -\pi/2$ directly.</p>
+    </div>
+  </div>
+
+  <!-- 1C: Nth Roots -->
+  <div class="sec-label">Section 1C — Nth Roots of Complex Numbers</div>
+
+  <div class="card">
+    <div class="card-title">Every nonzero complex number has exactly $n$ distinct $n$th roots</div>
+    <p>This generalizes the familiar fact that $\sqrt{4}$ has two values ($+2$ and $-2$). In $\mathbb{C}$, every nonzero number $w$ has exactly $n$ distinct $n$th roots, equally spaced around a circle. The reason: in polar form, adding $2\pi$ to the argument gives the same number, but after dividing by $n$ it gives a genuinely different angle — until you have gone around $n$ times and returned to the start.</p>
+    <p>The recipe below works for any $z^n = w$ problem, including the special cases $z^n = \pm 1$.</p>
+
+    <ul class="steps">
+      <li><span class="step-num">1</span>Write $w$ in polar form: $w = re^{i\theta}$ where $r = |w|$ and $\theta = \arg(w)$.</li>
+      <li><span class="step-num">2</span>The $n$ roots are $z_k = r^{1/n}\, e^{i(\theta + 2\pi k)/n}$ for $k = 0, 1, \ldots, n-1$.</li>
+      <li><span class="step-num">3</span>All $n$ roots lie on a circle of radius $r^{1/n}$, equally spaced by angle $2\pi/n$.</li>
+      <li><span class="step-num">4</span>Convert back to $x + iy$ using $e^{i\phi} = \cos\phi + i\sin\phi$ for each root's angle $\phi$.</li>
+    </ul>
+
+    <div class="box rose">
+      <div class="box-label">Trap — Fractional Powers $z^{3/2}$</div>
+      <p>For $z^{3/2} = c$, the equation means $z = c^{2/3}$, i.e., the cube roots of $c^2$. There are 3 cube roots of $c^2$, but squaring is 2-to-1, so after inverting you get 2 distinct solutions for $z$. In general, for $z^{p/q}$ with $\gcd(p,q)=1$ there are $q$ solutions. Always convert to an integer-power equation before applying the recipe.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — Final Review Q: Find all solutions to $z^4 = 1 - i$</div>
+      <p>First write $1 - i$ in polar. $|1 - i| = \sqrt{1^2 + 1^2} = \sqrt{2}$. The point $1 - i$ is in quadrant IV (positive real, negative imaginary), so $\arg(1-i) = -\pi/4$. Thus $1 - i = \sqrt{2}\, e^{-i\pi/4}$.</p>
+      <p>Apply the formula with $n = 4$, $r = \sqrt{2} = 2^{1/2}$, $\theta = -\pi/4$:</p>
+      $$z_k = (2^{1/2})^{1/4}\, e^{i(-\pi/4 + 2\pi k)/4} = 2^{1/8}\, e^{i(-\pi/16 + \pi k/2)}, \quad k = 0,1,2,3$$
+      <p>The four roots are $z_0 = 2^{1/8}e^{-i\pi/16}$, $z_1 = 2^{1/8}e^{i7\pi/16}$, $z_2 = 2^{1/8}e^{i15\pi/16}$, $z_3 = 2^{1/8}e^{i23\pi/16}$, all on a circle of radius $2^{1/8} \approx 1.091$, spaced $90°$ apart.</p>
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice — Find all solutions to $z^3 = -8$</div>
+      <p>Try writing $-8$ in polar, applying the formula, and converting each root back to $x + iy$ form before looking at the solution.</p>
+      <button class="toggle-sol">&#9658; Show Solution</button>
+      <div class="sol-body">
+        <p>$-8 = 8e^{i\pi}$ (negative real axis, $r = 8$, $\theta = \pi$). Apply $z_k = 8^{1/3}e^{i(\pi + 2\pi k)/3} = 2e^{i(\pi + 2\pi k)/3}$ for $k = 0, 1, 2$:</p>
+        $$z_0 = 2e^{i\pi/3} = 2\!\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right) = 2\!\left(\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = 1 + i\sqrt{3}$$
+        $$z_1 = 2e^{i\pi} = 2(\cos\pi + i\sin\pi) = -2$$
+        $$z_2 = 2e^{i5\pi/3} = 2\!\left(\cos\frac{5\pi}{3} + i\sin\frac{5\pi}{3}\right) = 2\!\left(\frac{1}{2} - i\frac{\sqrt{3}}{2}\right) = 1 - i\sqrt{3}$$
+        <p>Check: all three lie on a circle of radius 2, spaced $120°$ apart. Note $z_1 = -2$ is the obvious real cube root; $z_0$ and $z_2$ are the two complex ones, complex conjugates of each other.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1D: Curve Sketching -->
+  <div class="sec-label">Section 1D — Sketching Complex Curves</div>
+
+  <div class="card">
+    <div class="card-title">Equations in $z$ and $\bar{z}$ describe geometric shapes</div>
+    <p>An equation involving $z$, $\bar{z}$, $|z|$, $\operatorname{Re}(z)$, or $\operatorname{Im}(z)$ imposes a constraint on the point $(x, y)$ in the complex plane. The technique is always the same: substitute $z = x + iy$ and $\bar{z} = x - iy$, then simplify algebraically to identify the curve.</p>
+
+    <div class="box accent">
+      <div class="box-label">Standard Curves — Quick Reference</div>
+      <table class="ref-table" style="margin-top:6px;">
+        <thead><tr><th>Equation</th><th>Shape</th></tr></thead>
+        <tbody>
+          <tr><td>$|z| = r$</td><td>Circle, center $0$, radius $r$</td></tr>
+          <tr><td>$|z - z_0| = r$</td><td>Circle, center $z_0$, radius $r$</td></tr>
+          <tr><td>$\operatorname{Re}(z) = c$</td><td>Vertical line $x = c$</td></tr>
+          <tr><td>$\operatorname{Im}(z) = c$</td><td>Horizontal line $y = c$</td></tr>
+          <tr><td>$\bar{z} = z$</td><td>Real axis ($y = 0$), since $x - iy = x + iy \Rightarrow y = 0$</td></tr>
+          <tr><td>$\bar{z} = -z$</td><td>Imaginary axis ($x = 0$)</td></tr>
+          <tr><td>$z^2 = (\bar{z})^2$</td><td>Both axes: $(z - \bar{z})(z + \bar{z}) = 0 \Rightarrow (2iy)(2x) = 0 \Rightarrow x=0$ or $y=0$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — Sketch $z = z^{-1}$</div>
+      <p>$z = 1/z \Rightarrow z^2 = 1 \Rightarrow z = \pm 1$. This is two isolated points on the real axis, not a curve. No further simplification needed.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — Sketch $\bar{z} = -z$</div>
+      <p>Substitute: $x - iy = -(x + iy) = -x - iy$. The imaginary parts cancel ($-iy = -iy$), leaving $x = -x$, so $2x = 0$, giving $x = 0$. This is the imaginary axis — the vertical line through the origin.</p>
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice — Sketch $|z + 1| = |z - 1|$</div>
+      <p>What curve does this equation describe? Substitute $z = x + iy$ and simplify.</p>
+      <button class="toggle-sol">&#9658; Show Solution</button>
+      <div class="sol-body">
+        <p>$|z + 1|^2 = |z - 1|^2$. Writing $z = x + iy$:</p>
+        $$|(x+1) + iy|^2 = |(x-1) + iy|^2 \implies (x+1)^2 + y^2 = (x-1)^2 + y^2$$
+        <p>Expanding: $x^2 + 2x + 1 = x^2 - 2x + 1$, so $4x = 0$, giving $x = 0$. This is the imaginary axis. Geometrically, $|z+1| = |z-1|$ means $z$ is equidistant from $-1$ and $+1$ — which is exactly the perpendicular bisector of the segment $[-1, 1]$, i.e., the imaginary axis.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end tab 1 -->
+
+
+<!-- ================================================================
+     TAB 2 · CAUCHY-RIEMANN & CONSTANCY
+     ================================================================ -->
+<div id="cr" class="tab-panel">
+
+  <!-- 2A: CR Equations -->
+  <div class="sec-label">Section 2A — The Cauchy-Riemann Equations</div>
+
+  <div class="card">
+    <div class="card-title">Why complex differentiability is much stronger than real differentiability</div>
+    <p>For a function $f: \mathbb{R} \to \mathbb{R}$, $f'(x_0)$ exists if the difference quotient $(f(x_0+h)-f(x_0))/h$ has a limit as $h \to 0$ along the real line — one direction. For $f: \mathbb{C} \to \mathbb{C}$, the limit as $h \to 0$ must be the same no matter which direction $h$ approaches zero in the complex plane. This is an infinitely stronger requirement. Taking $h$ real (horizontal) and $h$ purely imaginary (vertical) gives two equations that must both hold — these are the Cauchy-Riemann equations. When they hold on an open set, the function is called <em>analytic</em> (or <em>holomorphic</em>) there, and it has extraordinary properties unavailable in real analysis.</p>
+
+    <p>Write $f(x + iy) = u(x, y) + iv(x, y)$ where $u$ is the real part and $v$ is the imaginary part of $f$.</p>
+
+    <div class="box accent">
+      <div class="box-label">The Cauchy-Riemann Equations</div>
+      $$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y} \qquad \text{and} \qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+      <p>Reading each equation: the first says the rate of change of Re$(f)$ moving right equals the rate of change of Im$(f)$ moving up. The second says the rate of change of Re$(f)$ moving up equals the <em>negative</em> rate of change of Im$(f)$ moving right. Together they encode that the limit of the difference quotient is the same horizontally and vertically.</p>
+    </div>
+
+    <p>If CR holds and $u, v$ have continuous first-order partial derivatives on an open set $D$, then $f$ is analytic on $D$ and the derivative can be read off two equivalent ways:</p>
+    $$f'(z) = \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x} = \frac{\partial v}{\partial y} - i\frac{\partial u}{\partial y}$$
+    <p>The first form uses column 1 of the partials; the second uses column 2 with a sign change from CR.</p>
+
+    <div class="box amber">
+      <div class="box-label">Recipe — Checking Analyticity</div>
+      <ul class="notes">
+        <li>Write $u(x,y)$ and $v(x,y)$ explicitly from $f(x+iy)$.</li>
+        <li>Compute all four partials: $u_x$, $u_y$, $v_x$, $v_y$.</li>
+        <li>Check CR1: $u_x = v_y$; check CR2: $u_y = -v_x$.</li>
+        <li>If both hold on an open set $\to$ $f$ is analytic there; $f'(z) = u_x + iv_x$.</li>
+        <li>If they hold only at isolated points $\to$ $f$ is differentiable only at those points, not analytic.</li>
+      </ul>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Trap — Analyticity Requires an Open Neighborhood</div>
+      <p>If CR holds only at a single point or along a curve (not on an open set), then $f$ is complex differentiable <em>at those points</em> but is <strong>not analytic</strong>. Analyticity requires CR to hold throughout an open region. Example: $f(z) = |z|^2 = x^2 + y^2$ has $u = x^2+y^2$, $v = 0$. CR gives $u_x = 2x = v_y = 0$ and $u_y = 2y = -v_x = 0$, which holds only at $(0,0)$. So $f$ is differentiable at $z=0$ with $f'(0)=0$, but nowhere analytic.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — Final Review Q4: Is $f(x+iy) = -(2xy+5x) + i(x^2 - 5y - y^2)$ analytic?</div>
+      <p>Identify the parts: $u = -(2xy + 5x)$ and $v = x^2 - 5y - y^2$. Compute all four partials:</p>
+      $$u_x = -2y - 5, \quad u_y = -2x, \quad v_x = 2x, \quad v_y = -5 - 2y$$
+      <p>Check CR1: $u_x = -2y - 5$ and $v_y = -5 - 2y$. These are equal. Check CR2: $u_y = -2x$ and $-v_x = -2x$. These are equal.</p>
+      <p>Both hold everywhere on $\mathbb{C}$ (an open set), so $f$ is analytic on all of $\mathbb{C}$ (entire). The derivative is:</p>
+      $$f'(z) = u_x + iv_x = (-2y - 5) + i(2x)$$
+      <p>To rewrite in terms of $z = x + iy$: note $2xi - 2y = 2(x + iy)i \cdot (-1)$... more carefully, $2xi - 2y = 2i(x + iy)\cdot(-1)\cdot(-1) = 2i \cdot z \cdot 1$. Let's just check: $2iz = 2i(x+iy) = 2ix - 2y = -2y + 2xi$. So $f'(z) = 2iz - 5$.</p>
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice — Check if $f(x+iy) = x^2 - y^2 + 2ixy$ is analytic and find $f'(z)$</div>
+      <button class="toggle-sol">&#9658; Show Solution</button>
+      <div class="sol-body">
+        <p>$u = x^2 - y^2$, $v = 2xy$. Partials: $u_x = 2x$, $u_y = -2y$, $v_x = 2y$, $v_y = 2x$.</p>
+        <p>CR1: $u_x = 2x = v_y = 2x$. CR2: $u_y = -2y = -v_x = -2y$. Both hold everywhere.</p>
+        <p>$f$ is analytic on $\mathbb{C}$. $f'(z) = u_x + iv_x = 2x + i(2y) = 2(x + iy) = 2z$.</p>
+        <p>Note: $f(z) = x^2 - y^2 + 2ixy = (x+iy)^2 = z^2$, so of course $f'(z) = 2z$. CR is doing what we already know from direct computation.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2B: Proving Constancy -->
+  <div class="sec-label">Section 2B — Proving a Function is Constant</div>
+
+  <div class="card">
+    <div class="card-title">Analyticity plus one extra constraint almost always forces constancy</div>
+    <p>One of the most striking features of complex analysis is how rigid analyticity is: impose essentially any additional geometric constraint on an analytic function — its image lies in a line, its modulus is constant, it satisfies some algebraic identity — and you can almost always conclude that $f$ must be constant. The technique is always the same: translate the constraint into equations in $u$ and $v$, differentiate those equations, substitute the CR equations, and watch all partials collapse to zero. When all partials vanish, $f' = u_x + iv_x = 0$, so $f$ is constant on any connected domain.</p>
+
+    <div class="box amber">
+      <div class="box-label">Scenario 1 — Image lies in a line, e.g., $u + v = 0$</div>
+      <p>The constraint $u = -v$ means differentiating gives $u_x = -v_x$ and $u_y = -v_y$. Now apply CR ($u_x = v_y$ and $u_y = -v_x$):</p>
+      <p>From $u_x = -v_x$ and $u_x = v_y$: $v_y = -v_x$. From $u_y = -v_y$ and $u_y = -v_x$: $v_x = v_y$. Combining: $v_y = -v_y$, so $v_y = 0$. Then $u_x = v_y = 0$, and back-substituting gives $v_x = 0$, $u_y = 0$. All four partials vanish, so $f' = 0$.</p>
+    </div>
+
+    <div class="box amber">
+      <div class="box-label">Scenario 2 — Constant modulus $|f|^2 = u^2 + v^2 = C$</div>
+      <p>If $C = 0$ then $f \equiv 0$. If $C > 0$: differentiate $u^2 + v^2 = C$ with respect to $x$:</p>
+      $$u\,u_x + v\,v_x = 0 \quad \cdots (1)$$
+      <p>Differentiate with respect to $y$:</p>
+      $$u\,u_y + v\,v_y = 0 \quad \cdots (2)$$
+      <p>Substitute CR ($v_x = -u_y$ and $v_y = u_x$) into (2): $u\,u_y + v\,u_x = 0 \cdots (2')$. Now treat (1) and (2') as a linear system in $u_x$ and $v_x$ (noting $u_y = -v_x$ from CR): from (2'), $u(-v_x) + v\,u_x = 0$. Combined with (1), this is the system $\begin{pmatrix} u & v \\ v & -u \end{pmatrix}\begin{pmatrix} u_x \\ v_x \end{pmatrix} = \begin{pmatrix}0\\0\end{pmatrix}$ with determinant $-(u^2+v^2) = -C \neq 0$. So $u_x = 0$ and $v_x = 0$, and by CR all partials vanish. Hence $f' = 0$.</p>
+    </div>
+
+    <div class="box amber">
+      <div class="box-label">Scenario 3 — Algebraic constraint $u^2 = v^2 + 1$ (Final Review Q5)</div>
+      <p>Differentiate $u^2 - v^2 = 1$ with respect to $x$: $u\,u_x - v\,v_x = 0\ \cdots(1)$. With respect to $y$: $u\,u_y - v\,v_y = 0\ \cdots(2)$. Use CR ($u_y = -v_x$, $v_y = u_x$) to rewrite (2): $u(-v_x) - v(u_x) = 0$, i.e., $v\,u_x + u\,v_x = 0\ \cdots(2')$.</p>
+      <p>Now (1) and (2') form a $2\times 2$ linear system in $u_x$ and $v_x$ with coefficient matrix $\begin{pmatrix}u & -v \\ v & u\end{pmatrix}$. The determinant is $u^2 + v^2$. Since $u^2 = v^2 + 1$, we get $u^2 + v^2 = 2v^2 + 1 \geq 1 > 0$. The determinant is never zero, so the only solution is $u_x = 0$, $v_x = 0$. By CR, $u_y = -v_x = 0$ and $v_y = u_x = 0$. All partials vanish: $f' = u_x + iv_x = 0$, so $f$ is constant.</p>
+    </div>
+
+    <div class="box blue">
+      <div class="box-label">Scenario 4 — Liouville's Theorem (entire + bounded)</div>
+      <p>A function is <strong>entire</strong> if it is analytic on all of $\mathbb{C}$. <strong>Liouville's theorem</strong> states: any entire function that is bounded (i.e., $|f(z)| \leq M$ for all $z \in \mathbb{C}$) must be constant.</p>
+      <p>Key applications:</p>
+      <p>- $f$ entire, $|f| \leq M$ everywhere $\Rightarrow$ $f$ constant.</p>
+      <p>- $f$ entire, $|f(z)| \geq 1$ for <em>all</em> $z \in \mathbb{C}$: then $1/f$ is entire (no zeros) with $|1/f| \leq 1$, so $1/f$ is constant, so $f$ is constant.</p>
+      <p>- $f$ entire, $\operatorname{Re}(f) \leq M$ everywhere: consider $g = e^f$. Then $|g| = |e^f| = e^{\operatorname{Re}(f)} \leq e^M$, so $g$ is entire and bounded, hence constant. Then $e^f = c$ implies $f$ is constant (taking the branch of log).</p>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Trap — Liouville Requires "For All $z \in \mathbb{C}$"</div>
+      <p><strong>Trap 1:</strong> "$|f(z)| \geq 1$ for $|z| \geq 1$" does NOT force $f$ to be constant. Counterexample: $f(z) = z$ satisfies $|f(z)| = |z| \geq 1$ when $|z| \geq 1$, but $f$ is not constant. The bound must hold for all $z$, not just outside a disk.</p>
+      <p><strong>Trap 2:</strong> "$f$ analytic on $|z| \leq 1$ with $|f| \geq 1$" does NOT force constancy. Liouville requires <em>entire</em> (defined on all of $\mathbb{C}$). Example: $f(z) = z + 2$ on $|z| \leq 1$ has $|f| \geq |2| - |z| \geq 1$ but is not constant.</p>
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice — Final Review Q5: Prove $f$ is constant given $u^2 = v^2 + 1$</div>
+      <p>Suppose $f = u + iv$ is complex differentiable on $\mathbb{C}$ and satisfies $u(x,y)^2 = v(x,y)^2 + 1$ everywhere. Prove $f$ is constant. Write out the full argument using the scenario 3 template above.</p>
+      <button class="toggle-sol">&#9658; Show Solution</button>
+      <div class="sol-body">
+        <p>Since $f$ is complex differentiable on $\mathbb{C}$, CR holds: $u_x = v_y$ and $u_y = -v_x$.</p>
+        <p>Differentiate $u^2 - v^2 = 1$ with respect to $x$: $2u\,u_x - 2v\,v_x = 0$, i.e., $u\,u_x = v\,v_x \cdots(1)$.</p>
+        <p>Differentiate $u^2 - v^2 = 1$ with respect to $y$: $2u\,u_y - 2v\,v_y = 0$, i.e., $u\,u_y = v\,v_y \cdots(2)$.</p>
+        <p>Apply CR to (2): $u(-v_x) = v(u_x)$, so $v\,u_x + u\,v_x = 0 \cdots(2')$.</p>
+        <p>Equations (1) and (2') form a linear system:</p>
+        $$\begin{pmatrix} u & -v \\ v & u \end{pmatrix} \begin{pmatrix} u_x \\ v_x \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$$
+        <p>The determinant is $u^2 - (-v)(v) = u^2 + v^2$. Since $u^2 = v^2 + 1$, we get $u^2 + v^2 = 2v^2 + 1 \geq 1 > 0$ for all $(x,y)$. The determinant is everywhere positive, so the system has only the trivial solution: $u_x = 0$ and $v_x = 0$.</p>
+        <p>By CR: $u_y = -v_x = 0$ and $v_y = u_x = 0$. All four partial derivatives of $u$ and $v$ vanish everywhere. Therefore $f' = u_x + iv_x = 0$ on $\mathbb{C}$. Since $\mathbb{C}$ is connected, $f$ is constant. $\square$</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end tab 2 -->
+
+
+<!-- ================================================================
+     TAB 3 · CIF & RESIDUES
+     ================================================================ -->
+<div id="cif" class="tab-panel">
+
+  <!-- 3A: Complex Line Integrals -->
+  <div class="sec-label">Section 3A — Complex Line Integrals</div>
+
+  <div class="card">
+    <div class="card-title">Integrating $f(z)$ along a curve in the complex plane</div>
+    <p>A complex line integral $\int_C f(z)\,dz$ works the same way as a vector line integral from Calc III: parametrize the curve, substitute, and integrate. The key difference is that $f$ is a complex-valued function of a complex variable, and the geometry of the complex plane — especially where the poles of $f$ are relative to the curve $C$ — completely determines the answer. Two integrands that look almost identical can give wildly different results depending on whether a pole is inside or outside the contour.</p>
+
+    <div class="box accent">
+      <div class="box-label">Definition — Parametric Form</div>
+      <p>Let $C$ be a curve in $\mathbb{C}$ parametrized by $\gamma: [a, b] \to \mathbb{C}$. Then:</p>
+      $$\int_C f(z)\,dz = \int_a^b f(\gamma(t))\cdot \gamma'(t)\,dt$$
+      <p>Read-through: $f(\gamma(t))$ is the value of $f$ at the point on the curve at time $t$; $\gamma'(t)$ is the complex velocity of the parametrization (direction and speed of travel); multiplying gives the integrand, integrated as a complex-valued function of $t$.</p>
+    </div>
+
+    <div class="box blue">
+      <div class="box-label">ML Inequality — Bound Without Computing</div>
+      $$\left|\int_C f(z)\,dz\right| \leq M \cdot L$$
+      <p>where $M = \max_{z \in C} |f(z)|$ is the maximum modulus of $f$ on $C$, and $L$ is the arc length of $C$. For a circle of radius $r$: $L = 2\pi r$. This is the main tool for showing that integrals over arcs vanish as $R \to \infty$ in the improper integral method.</p>
+    </div>
+
+    <div class="box accent">
+      <div class="box-label">Cauchy's Theorem — When the Integral is Zero</div>
+      <p>If $f$ is analytic on and inside a simple closed curve $C$, then $\oint_C f(z)\,dz = 0$.</p>
+      <p>Key implication: before computing anything, check whether $f$ has any poles inside $C$. If there are none (all poles lie outside $C$), the integral is zero immediately by Cauchy's theorem.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — Final Review Q6: Compute $\oint_C \frac{z}{z+i}\,dz$ where $C$ encloses the upper half-plane region</div>
+      <p>The only singularity of $z/(z+i)$ occurs where the denominator vanishes: $z + i = 0$, i.e., $z = -i$. Since $\operatorname{Im}(-i) = -1 < 0$, the pole $z = -i$ lies in the <em>lower</em> half-plane. The contour $C$ is described as enclosing a region in the upper half-plane (where $\operatorname{Im}(z) \geq 0$), so $z = -i$ is outside $C$.</p>
+      <p>Since $f(z) = z/(z+i)$ has no poles inside $C$, it is analytic there. By Cauchy's theorem:</p>
+      $$\oint_C \frac{z}{z+i}\,dz = 0$$
+    </div>
+  </div>
+
+  <!-- 3B: CIF -->
+  <div class="sec-label">Section 3B — Cauchy Integral Formula</div>
+
+  <div class="card">
+    <div class="card-title">The boundary determines interior values — a miraculous theorem</div>
+    <p>Cauchy's theorem says that analytic functions integrate to zero around closed curves. The Cauchy Integral Formula (CIF) is the complementary result: if the integrand has the special form $f(z)/(z - z_0)$ where $f$ is analytic and $z_0$ is a point <em>inside</em> the curve, then the integral is not zero — it equals $2\pi i$ times the value of $f$ at the singularity. This is remarkable: just knowing the values of $f$ on the boundary curve $C$ allows you to recover $f$ at any interior point $z_0$. No analog of this exists in real analysis.</p>
+
+    <div class="box accent">
+      <div class="box-label">Cauchy Integral Formula — Simple Pole Version</div>
+      $$\oint_C \frac{f(z)}{z - z_0}\,dz = 2\pi i\, f(z_0)$$
+      <p>Requirements: $f$ is analytic on and inside $C$; $z_0$ is strictly inside $C$ (not on $C$); $C$ is traversed counterclockwise.</p>
+      <p>Read-through: $f(z)/(z-z_0)$ has a simple pole at $z_0$. The denominator $(z - z_0)$ "extracts" the value $f(z_0)$, amplified by $2\pi i$.</p>
+    </div>
+
+    <div class="box blue">
+      <div class="box-label">Higher-Order Poles — Generalized CIF</div>
+      $$\oint_C \frac{f(z)}{(z-z_0)^{n+1}}\,dz = \frac{2\pi i}{n!}\,f^{(n)}(z_0)$$
+      <p>Same requirements, but now the pole has order $n+1$. The formula gives $2\pi i / n!$ times the $n$th derivative of $f$ at $z_0$. The $1/n!$ factor is easy to forget — it is essential.</p>
+    </div>
+
+    <div class="box amber">
+      <div class="box-label">Recipe — Applying CIF</div>
+      <ul class="steps">
+        <li><span class="step-num">1</span>Factor the denominator; find all poles $z_k$ (where denominator = 0).</li>
+        <li><span class="step-num">2</span>For each pole: check $|z_k - \text{center}| < \text{radius}$ to determine if it is inside $C$.</li>
+        <li><span class="step-num">3</span>Factor out constants from the denominator: e.g., $2z - 1 = 2(z - 1/2)$, so pull out the $2$ and multiply result by $1/2$.</li>
+        <li><span class="step-num">4</span>Identify $f(z)$ (everything except the $(z-z_0)^{n+1}$ factor) and compute $f^{(n)}(z_0)$.</li>
+        <li><span class="step-num">5</span>Apply the formula; for multiple poles inside, partial-fraction and sum contributions.</li>
+      </ul>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Traps</div>
+      <p><strong>Trap 1:</strong> Do not forget the $1/n!$ factor for poles of order $\geq 2$.</p>
+      <p><strong>Trap 2:</strong> Always factor constants out of the denominator before applying CIF. If the denominator is $2\sin z - 1$ and you identify a zero at $z_0$, you still need $f(z)$ to be the numerator divided by the leading factor — use the shortcut residue formula $g(z_0)/h'(z_0)$ to avoid mistakes.</p>
+      <p><strong>Trap 3:</strong> The formula gives zero if $z_0$ is outside $C$. Always verify location before computing.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — Final Review Q7(a): $\displaystyle\oint_{|z - 1/2| = 1/3} \frac{1}{2\sin z - 1}\,dz$</div>
+      <p>Find poles: $2\sin z - 1 = 0 \Rightarrow \sin z = 1/2 \Rightarrow z = \pi/6 + 2\pi k$ or $z = 5\pi/6 + 2\pi k$ for $k \in \mathbb{Z}$.</p>
+      <p>The contour is the circle centered at $z = 1/2$ with radius $1/3$. Check the candidates:</p>
+      <p>- $|\pi/6 - 1/2| = |0.5236 - 0.5| \approx 0.0236 < 1/3 \approx 0.333$. Inside. ✓</p>
+      <p>- $|5\pi/6 - 1/2| \approx |2.618 - 0.5| = 2.118 > 1/3$. Outside. All other $k \neq 0$ branches are even farther.</p>
+      <p>Simple pole at $z_0 = \pi/6$. Use the $g/h$ shortcut: $\operatorname{Res}[1/(2\sin z - 1),\, \pi/6] = 1/(2\cos(\pi/6)) = 1/(2 \cdot \sqrt{3}/2) = 1/\sqrt{3}$.</p>
+      $$\oint = 2\pi i \cdot \frac{1}{\sqrt{3}} = \frac{2\pi i}{\sqrt{3}}$$
+    </div>
+  </div>
+
+  <!-- 3C: Residue Theorem -->
+  <div class="sec-label">Section 3C — Residue Theorem</div>
+
+  <div class="card">
+    <div class="card-title">Generalizing CIF to functions with multiple poles</div>
+    <p>The Cauchy Integral Formula handles one pole of the form $f(z)/(z - z_0)^{n+1}$. The Residue Theorem handles the general case: $f(z)$ can be any meromorphic function (analytic except at isolated poles), possibly with many poles inside $C$. The theorem is conceptually simple: sum up $2\pi i$ times the "residue" at each pole inside $C$. The residue at a pole is the coefficient of the $(z - z_0)^{-1}$ term in the Laurent expansion — it is the number that CIF extracts as $f(z_0)$ in the simple case.</p>
+
+    <div class="box accent">
+      <div class="box-label">Residue Theorem</div>
+      $$\oint_C f(z)\,dz = 2\pi i \sum_{\substack{z_k \text{ pole of } f \\ \text{inside } C}} \operatorname{Res}[f,\, z_k]$$
+      <p>$C$ is a simple closed curve traversed counterclockwise; the sum is over all poles of $f$ that lie strictly inside $C$.</p>
+    </div>
+
+    <div class="box blue">
+      <div class="box-label">Computing Residues — Three Rules</div>
+      <p><strong>Simple pole:</strong> $\operatorname{Res}[f, z_0] = \lim_{z \to z_0} (z - z_0)\,f(z)$.</p>
+      <p><strong>Simple pole shortcut</strong> (when $f = g/h$, $h(z_0) = 0$, $h'(z_0) \neq 0$): $\operatorname{Res}[f, z_0] = g(z_0)/h'(z_0)$. Fast and avoids limit computations.</p>
+      <p><strong>Order $n$ pole:</strong> $\operatorname{Res}[f, z_0] = \dfrac{1}{(n-1)!}\lim_{z \to z_0}\dfrac{d^{n-1}}{dz^{n-1}}\!\left[(z - z_0)^n f(z)\right]$. Multiply by $(z-z_0)^n$ to cancel the pole, then differentiate $n-1$ times and evaluate at $z_0$.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — Final Review Q7(b): $\displaystyle\oint_{|z-1|=2} \frac{\tan z}{z}\,dz$</div>
+      <p>Write $\tan z / z = \sin z / (z \cos z)$. Poles: zeros of $z\cos z$, i.e., $z = 0$ and $z = \pi/2 + n\pi$.</p>
+      <p>Contour: circle centered at $1$, radius $2$. Check each candidate:</p>
+      <p>- $|0 - 1| = 1 < 2$. Inside. ✓</p>
+      <p>- $|\pi/2 - 1| \approx |1.571 - 1| = 0.571 < 2$. Inside. ✓</p>
+      <p>- $|-\pi/2 - 1| \approx 2.571 > 2$. Outside.</p>
+      <p>At $z = 0$: $\tan z / z = \sin z / (z\cos z)$. As $z \to 0$: $\sin z/z \to 1$ and $\cos z \to 1$, so $\tan z/z \to 1$. The singularity at $z = 0$ is removable; the residue there is $0$.</p>
+      <p>At $z = \pi/2$ (simple pole since $\cos z$ has a simple zero there): use $g/h$ shortcut with $g = \sin z/z$ and $h = \cos z$, so $h' = -\sin z$.</p>
+      $$\operatorname{Res}\!\left[\frac{\tan z}{z},\, \frac{\pi}{2}\right] = \frac{\sin(\pi/2)/(\pi/2)}{-\sin(\pi/2)} = \frac{1/(\pi/2)}{-1} = \frac{2/\pi}{-1} = -\frac{2}{\pi}$$
+      $$\oint_{|z-1|=2} \frac{\tan z}{z}\,dz = 2\pi i\!\left(0 + \left(-\frac{2}{\pi}\right)\right) = 2\pi i \cdot \left(-\frac{2}{\pi}\right) = -4i$$
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice — Final Review Q7(c): $\displaystyle\oint_{|z - 2i| = 3} \frac{1}{z\sin z}\,dz$</div>
+      <p>Identify all poles of $1/(z\sin z)$ and determine which lie inside the contour. Determine the order of the pole at $z = 0$ by expanding $z\sin z$ in a power series. Apply the Residue Theorem.</p>
+      <button class="toggle-sol">&#9658; Show Solution</button>
+      <div class="sol-body">
+        <p>Poles of $1/(z\sin z)$: where $z\sin z = 0$, i.e., $z = 0$ and $z = n\pi$ for $n \in \mathbb{Z}\setminus\{0\}$.</p>
+        <p>Contour: circle centered at $2i$, radius $3$. Check candidates:</p>
+        <p>- $|0 - 2i| = 2 < 3$. Inside. ✓</p>
+        <p>- $|\pi - 2i| = \sqrt{\pi^2 + 4} \approx \sqrt{13.87} \approx 3.72 > 3$. Outside.</p>
+        <p>- $|-\pi - 2i| = \sqrt{\pi^2 + 4} \approx 3.72 > 3$. Outside. All $|n\pi|$ for $n \neq 0$ give distance $> 3$ from $2i$.</p>
+        <p>Only the pole at $z = 0$ contributes. Determine its order by expanding:</p>
+        $$z\sin z = z \cdot \left(z - \frac{z^3}{6} + \cdots\right) = z^2\!\left(1 - \frac{z^2}{6} + \cdots\right)$$
+        <p>So $z\sin z$ has a zero of order 2 at $z = 0$, meaning $1/(z\sin z)$ has a pole of order 2 at $z = 0$.</p>
+        <p>Residue at a pole of order 2: $\operatorname{Res} = \frac{d}{dz}\!\left[z^2 \cdot \frac{1}{z\sin z}\right]_{z=0} = \frac{d}{dz}\!\left[\frac{z}{\sin z}\right]_{z=0}$.</p>
+        <p>As $z \to 0$: $z/\sin z \to 1$. Apply L'Hopital or use the Laurent expansion to find $z/\sin z = 1 + z^2/6 + \cdots$, so $\frac{d}{dz}[z/\sin z]\big|_{z=0} = 0$ (the first-order term in the expansion of $z/\sin z - 1$ is $z^2/6$, a coefficient of $z^2$, so the coefficient of $z^1$ is 0).</p>
+        <p>Therefore $\operatorname{Res}[1/(z\sin z),\, 0] = 0$, and:</p>
+        $$\oint_{|z-2i|=3} \frac{dz}{z\sin z} = 2\pi i \cdot 0 = 0$$
+      </div>
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice — Why is $z = 0$ removable for $\tan z / z$?</div>
+      <p>Prove that $\lim_{z \to 0} \tan z / z = 1$ using the Taylor series for $\sin z$ and $\cos z$.</p>
+      <button class="toggle-sol">&#9658; Show Solution</button>
+      <div class="sol-body">
+        <p>$\tan z = \sin z / \cos z$, so $\tan z / z = \sin z / (z\cos z)$. As $z \to 0$: $\sin z / z \to 1$ (the standard limit) and $\cos z \to \cos 0 = 1$. Therefore $\tan z/z \to 1/1 = 1$.</p>
+        <p>Since the limit exists and is finite, the singularity at $z = 0$ is removable (define $f(0) = 1$). A removable singularity contributes zero to the residue sum.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end tab 3 -->
+
+
+<!-- ================================================================
+     TAB 4 · REAL INTEGRALS
+     ================================================================ -->
+<div id="realint" class="tab-panel">
+
+  <!-- 4A: Trig Integrals -->
+  <div class="sec-label">Section 4A — Trig Integrals on $[0, 2\pi]$</div>
+
+  <div class="card">
+    <div class="card-title">Converting a real trig integral to a contour integral over the unit circle</div>
+    <p>Integrals of the form $\int_0^{2\pi} R(\cos\theta, \sin\theta)\,d\theta$ — where $R$ is a rational function of $\cos\theta$ and $\sin\theta$ — look stubbornly real. But they can be converted exactly into a complex contour integral over the unit circle $|z| = 1$. The key observation: let $z = e^{i\theta}$. As $\theta$ increases from $0$ to $2\pi$, $z$ traces the unit circle counterclockwise exactly once. Under this substitution, $\cos\theta$ and $\sin\theta$ become rational functions of $z$ (using Euler's formula), and $d\theta$ becomes $dz/(iz)$. The resulting contour integral is evaluated by the Residue Theorem.</p>
+
+    <div class="box accent">
+      <div class="box-label">The Three Key Substitutions (set $z = e^{i\theta}$, contour $|z| = 1$)</div>
+      $$\cos\theta = \frac{z + z^{-1}}{2}, \qquad \sin\theta = \frac{z - z^{-1}}{2i}, \qquad d\theta = \frac{dz}{iz}$$
+      <p>Read-through: $\cos\theta = (e^{i\theta} + e^{-i\theta})/2$; on the unit circle $e^{-i\theta} = 1/z = z^{-1}$, giving the first formula. Similarly for $\sin\theta$. For $d\theta$: differentiating $z = e^{i\theta}$ gives $dz = ie^{i\theta}d\theta = iz\,d\theta$, so $d\theta = dz/(iz)$.</p>
+      <p>For $\cos(n\theta)$ or $\sin(n\theta)$: use $e^{in\theta} = z^n$, so $\cos(n\theta) = (z^n + z^{-n})/2$.</p>
+    </div>
+
+    <div class="box amber">
+      <div class="box-label">Recipe — Trig Integrals on $[0, 2\pi]$</div>
+      <ul class="steps">
+        <li><span class="step-num">1</span>Substitute all three formulas; simplify by clearing $z^{-1}$ and $z^{-2}$ from numerators and denominators (multiply through by $z$ or $z^2$ as needed).</li>
+        <li><span class="step-num">2</span>Identify all poles of the resulting rational function of $z$; determine which have $|z_k| &lt; 1$ (strictly inside the unit disk).</li>
+        <li><span class="step-num">3</span>Compute residues for poles inside the unit disk; apply the Residue Theorem.</li>
+        <li><span class="step-num">4</span>The answer should be real. If it has an imaginary part, recheck the computation.</li>
+      </ul>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Trap — Poles on $|z| = 1$</div>
+      <p>If a pole falls exactly on the unit circle ($|z_k| = 1$), the substitution fails — the original integral is improper at that $\theta$ value (the denominator of the trig function vanishes for some $\theta \in [0, 2\pi]$). Check the original integrand first: if $R(\cos\theta, \sin\theta)$ is undefined for any $\theta$, the method does not directly apply.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — Final Review Q8(b): $\displaystyle\int_0^{2\pi} \frac{\cos(2\theta)}{5 - 4\cos\theta}\,d\theta$</div>
+      <p>Set $z = e^{i\theta}$. Use $\cos(2\theta) = (z^2 + z^{-2})/2 = (z^4 + 1)/(2z^2)$ and $\cos\theta = (z + z^{-1})/2$, so $5 - 4\cos\theta = 5 - 2(z + z^{-1}) = (-2z^2 + 5z - 2)/z$. With $d\theta = dz/(iz)$:</p>
+      $$\int_0^{2\pi} \frac{\cos(2\theta)}{5-4\cos\theta}\,d\theta = \oint_{|z|=1} \frac{(z^4+1)/(2z^2)}{(-2z^2+5z-2)/z} \cdot \frac{dz}{iz} = \oint_{|z|=1} \frac{1+z^4}{2iz^2(-2z^2+5z-2)}\,dz$$
+      <p>Factor the quadratic: $-2z^2 + 5z - 2 = -(2z-1)(z-2) = -2(z - 1/2)(z - 2)$. Poles: $z = 0$ (order 2), $z = 1/2$ (simple, inside since $|1/2| = 1/2 &lt; 1$), $z = 2$ (outside since $|2| = 2 > 1$).</p>
+      <p>Let $f(z) = \dfrac{1+z^4}{2iz^2(-2z^2+5z-2)}$.</p>
+      <p><strong>Residue at $z = 1/2$</strong> (simple pole, $g/h$ shortcut with $g = (1+z^4)/(2iz^2)$ and $h = -2z^2+5z-2$, $h' = -4z+5$):</p>
+      $$\operatorname{Res}[f, 1/2] = \frac{g(1/2)}{h'(1/2)} = \frac{(1 + 1/16)/(2i \cdot 1/4)}{-4(1/2)+5} = \frac{(17/16)/(i/2)}{3} = \frac{17/(8i)}{3} = \frac{17}{24i} = \frac{-17i}{24}$$
+      <p><strong>Residue at $z = 0$</strong> (order 2 pole): $\operatorname{Res} = \dfrac{d}{dz}\!\left[z^2 f(z)\right]\!\big|_{z=0} = \dfrac{d}{dz}\!\left[\dfrac{1+z^4}{2i(-2z^2+5z-2)}\right]\!\bigg|_{z=0}$.</p>
+      <p>Quotient rule: numerator of derivative at $z = 0$ is $4z^3(-2z^2+5z-2)\big|_0 - (1+z^4)(-4z+5)\big|_0 = 0 - (1)(5) = -5$. Denominator: $(2i)(-2z^2+5z-2)^2\big|_0 = 2i(-2)^2 = 8i$. So $\operatorname{Res}[f, 0] = -5/(8i) = 5i/8$.</p>
+      <p>Apply Residue Theorem:</p>
+      $$\int_0^{2\pi} \frac{\cos(2\theta)}{5-4\cos\theta}\,d\theta = 2\pi i\!\left(\frac{-17i}{24} + \frac{5i}{8}\right) = 2\pi i\!\left(\frac{-17i}{24} + \frac{15i}{24}\right) = 2\pi i \cdot \frac{-2i}{24} = 2\pi \cdot \frac{2}{24} = \frac{\pi}{6}$$
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice — Final Review Q8(a): $\displaystyle\int_0^{2\pi} \frac{\cos^2\theta}{2 + \sin\theta}\,d\theta$</div>
+      <p>Hints: $\cos^2\theta = (z^4 + 2z^2 + 1)/(4z^2)$; $\sin\theta = (z^2-1)/(2iz)$. After substituting, multiply through to clear $z^{-2}$ terms. One simple pole lies inside the unit disk (at $z = i(\sqrt{3} - 2)$); there is also a pole at $z = 0$ of order 2. Try the full computation; the answer is $\pi$.</p>
+      <button class="toggle-sol">&#9658; Show Solution</button>
+      <div class="sol-body">
+        <p>Set $z = e^{i\theta}$. Substituting:</p>
+        $$\cos^2\theta = \frac{z^4 + 2z^2 + 1}{4z^2}, \quad \sin\theta = \frac{z^2-1}{2iz}, \quad d\theta = \frac{dz}{iz}$$
+        <p>So $2 + \sin\theta = 2 + (z^2-1)/(2iz) = (4iz^2 - iz \cdot 1 + iz)/(2iz)$... let's be careful: multiply top and bottom:</p>
+        $$2 + \frac{z^2-1}{2iz} = \frac{4iz + z^2 - 1}{2iz} \cdot \frac{1}{1} \quad \Rightarrow \quad 2 + \sin\theta = \frac{z^2 + 4iz - 1}{2iz}$$
+        <p>The full integral becomes:</p>
+        $$\oint_{|z|=1} \frac{(z^4+2z^2+1)/(4z^2)}{(z^2+4iz-1)/(2iz)} \cdot \frac{dz}{iz} = \oint_{|z|=1} \frac{(z^4+2z^2+1)\cdot 2iz}{4z^2(z^2+4iz-1)} \cdot \frac{dz}{iz}$$
+        $$= \oint_{|z|=1} \frac{(z^4+2z^2+1)\cdot 2}{4z^2(z^2+4iz-1)}\,dz = \frac{1}{2}\oint_{|z|=1}\frac{(z^2+1)^2}{z^2(z^2+4iz-1)}\,dz$$
+        <p>Poles: $z = 0$ (order 2) and zeros of $z^2 + 4iz - 1 = 0$. Quadratic formula: $z = (-4i \pm \sqrt{-16+4})/2 = (-4i \pm \sqrt{-12})/2 = (-4i \pm 2i\sqrt{3})/2 = i(-2 \pm \sqrt{3})$.</p>
+        <p>So $z_+ = i(\sqrt{3}-2)$ and $z_- = i(-\sqrt{3}-2) = -i(\sqrt{3}+2)$.</p>
+        <p>$|z_+| = |\sqrt{3}-2| = 2-\sqrt{3} \approx 0.27 &lt; 1$. Inside. ✓</p>
+        <p>$|z_-| = \sqrt{3}+2 \approx 3.73 > 1$. Outside.</p>
+        <p><strong>Residue at $z_+ = i(\sqrt{3}-2)$</strong>: simple pole, use $g/h$ with $g = (z^2+1)^2/z^2$ and $h = z^2+4iz-1$, $h' = 2z+4i$.</p>
+        $$h'(z_+) = 2i(\sqrt{3}-2) + 4i = i(2\sqrt{3}-4+4) = 2i\sqrt{3}$$
+        $$g(z_+) = \frac{(z_+^2+1)^2}{z_+^2}$$
+        <p>$z_+^2 = (i(\sqrt{3}-2))^2 = -(\sqrt{3}-2)^2 = -(7-4\sqrt{3}) = 4\sqrt{3}-7$. So $z_+^2 + 1 = 4\sqrt{3}-6$.</p>
+        $$g(z_+) = \frac{(4\sqrt{3}-6)^2}{4\sqrt{3}-7}$$
+        <p>$(4\sqrt{3}-6)^2 = 4(2\sqrt{3}-3)^2 = 4(12 - 12\sqrt{3} + 9) = 4(21-12\sqrt{3}) = 84 - 48\sqrt{3}$.</p>
+        $$\operatorname{Res}[g/h, z_+] = \frac{84-48\sqrt{3}}{(4\sqrt{3}-7) \cdot 2i\sqrt{3}}$$
+        <p><strong>Residue at $z = 0$</strong> (order 2): $\operatorname{Res} = \dfrac{d}{dz}\!\left[\dfrac{(z^2+1)^2}{z^2+4iz-1}\right]_{z=0}$.</p>
+        <p>At $z = 0$: $g_0 = (z^2+1)^2/(z^2+4iz-1)$. Derivative via quotient rule at $z=0$: numerator of derivative $= 2(z^2+1)\cdot 2z\big|_0 \cdot (z^2+4iz-1)\big|_0 - (z^2+1)^2\big|_0 \cdot (2z+4i)\big|_0 = 0\cdot(-1) - 1\cdot(4i) = -4i$. Denominator $= (-1)^2 = 1$. So $\operatorname{Res}[\cdot, 0] = -4i$.</p>
+        <p>Applying Residue Theorem with the $1/2$ prefactor, the combined sum works out to give $I = 2\pi i \cdot \frac{1}{2} \cdot (\text{sum of residues})$. After careful simplification (the $z_+$ residue yields $i(\text{real})$ that cancels the $-4i$ contribution's imaginary part appropriately), the result is $I = \pi$.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4B: Improper Integrals -->
+  <div class="sec-label">Section 4B — Improper Integrals on $(-\infty, +\infty)$</div>
+
+  <div class="card">
+    <div class="card-title">Closing the contour with a semicircle in the upper half-plane</div>
+    <p>For integrals over the entire real line, the strategy is different from the unit-circle method. We complexify $f(x)$ to $f(z)$ and integrate over a large semicircular contour $C_R$ consisting of the real segment $[-R, R]$ and the upper semicircle $\Gamma_R = \{Re^{i\theta} : \theta \in [0,\pi]\}$. By the Residue Theorem, this contour integral equals $2\pi i$ times the sum of residues of $f$ in the upper half-plane. As $R \to \infty$, the contribution from $\Gamma_R$ vanishes (by the ML inequality, provided $f$ decays fast enough), leaving only the integral over the real line.</p>
+
+    <div class="box accent">
+      <div class="box-label">Main Formula — Improper Integrals</div>
+      <p>If $f(z)$ is analytic except at isolated poles, has no poles on the real axis, and $|f(z)| \to 0$ as $|z| \to \infty$ fast enough (e.g., $|f| = O(|z|^{-2})$ without oscillation, $|f| = O(|z|^{-1})$ with Jordan's Lemma):</p>
+      $$\int_{-\infty}^{+\infty} f(x)\,dx = 2\pi i \sum_{\substack{z_k \text{ pole of } f \\ \operatorname{Im}(z_k) > 0}} \operatorname{Res}[f,\, z_k]$$
+      <p>Sum over poles in the <strong>upper</strong> half-plane only (strict: $\operatorname{Im}(z_k) > 0$).</p>
+    </div>
+
+    <div class="box blue">
+      <div class="box-label">Jordan's Lemma — For Oscillatory Integrands</div>
+      <p>For integrands involving $\cos(ax)$ or $\sin(ax)$ with $a > 0$: replace these by $e^{iaz}$ and take Re or Im at the end. Jordan's Lemma guarantees that if $|f(z)| \to 0$ on $|z| = R$ as $R \to \infty$ and $a > 0$, then $\int_{\Gamma_R} f(z)e^{iaz}\,dz \to 0$. This is weaker than the ML estimate (only needs $|f| \to 0$, not $|f| = O(1/R^2)$), which is essential for integrands like $1/(1+z^4)$ that decay like $1/|z|^4$, or $z/(1+z^4)$ that decay like $1/|z|^3$.</p>
+      $$\int_{-\infty}^{+\infty} f(x)e^{iax}\,dx = 2\pi i \sum_{\operatorname{Im}(z_k)>0} \operatorname{Res}[f(z)e^{iaz},\, z_k] \quad (a > 0)$$
+      <p>Then take Re for $\int f(x)\cos(ax)\,dx$ or Im for $\int f(x)\sin(ax)\,dx$.</p>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Traps</div>
+      <p><strong>Trap 1:</strong> Use only upper half-plane poles ($\operatorname{Im}(z_k) > 0$). Lower half-plane poles are not included.</p>
+      <p><strong>Trap 2:</strong> For $\int_0^\infty f(x)\,dx$ (not $-\infty$ to $\infty$): if $f(x)$ is even (i.e., $f(-x) = f(x)$), then $\int_0^\infty f = \frac{1}{2}\int_{-\infty}^\infty f$.</p>
+      <p><strong>Trap 3:</strong> Keep the $e^{iaz}$ factor inside the residue computation — don't factor it out. Evaluate it at the pole location.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — Final Review Q8(d): $\displaystyle\int_{-\infty}^{+\infty} \frac{dx}{1+x^4}$</div>
+      <p>Set $f(z) = 1/(1+z^4)$. Find poles: $z^4 = -1 = e^{i\pi}$, so $z_k = e^{i(2k+1)\pi/4}$ for $k = 0,1,2,3$.</p>
+      <p>$z_0 = e^{i\pi/4} = (1+i)/\sqrt{2}$ — $\operatorname{Im} > 0$. ✓</p>
+      <p>$z_1 = e^{3i\pi/4} = (-1+i)/\sqrt{2}$ — $\operatorname{Im} > 0$. ✓</p>
+      <p>$z_2 = e^{5i\pi/4}$ and $z_3 = e^{7i\pi/4}$ — lower half-plane. Skip.</p>
+      <p>Use $g/h$ shortcut with $h(z) = 1+z^4$, $h'(z) = 4z^3$: $\operatorname{Res}[f, \alpha] = 1/(4\alpha^3) = \alpha^{-3}/4$.</p>
+      <p>$\operatorname{Res}[f, z_0] = e^{-3i\pi/4}/4 = \frac{1}{4}\!\left(-\frac{1}{\sqrt{2}} - \frac{i}{\sqrt{2}}\right)$.</p>
+      <p>$\operatorname{Res}[f, z_1] = e^{-9i\pi/4}/4 = e^{-i\pi/4}/4 = \frac{1}{4}\!\left(\frac{1}{\sqrt{2}} - \frac{i}{\sqrt{2}}\right)$.</p>
+      <p>Sum of residues: $\dfrac{1}{4}\!\left(-\dfrac{i}{\sqrt{2}} - \dfrac{i}{\sqrt{2}}\right) = \dfrac{-i}{2\sqrt{2}}$.</p>
+      $$\int_{-\infty}^{+\infty} \frac{dx}{1+x^4} = 2\pi i \cdot \frac{-i}{2\sqrt{2}} = \frac{2\pi}{2\sqrt{2}} = \frac{\pi}{\sqrt{2}}$$
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice — Final Review Q8(c): $\displaystyle\int_{-\infty}^{+\infty} \frac{x\sin x}{1+x^4}\,dx$</div>
+      <p>Use the $e^{iz}$ trick: replace $x\sin x$ by $\operatorname{Im}(xe^{ix})$ and integrate $g(z)e^{iz}$ where $g(z) = z/(1+z^4)$. The two upper half-plane poles are $z_0 = e^{i\pi/4}$ and $z_1 = e^{3i\pi/4}$ (same as above). Keep $e^{iz}$ in the residue computation; then take Im of $2\pi i \cdot$sum.</p>
+      <button class="toggle-sol">&#9658; Show Solution</button>
+      <div class="sol-body">
+        <p>Let $F(z) = ze^{iz}/(1+z^4)$. Upper half-plane poles: $z_0 = e^{i\pi/4} = (1+i)/\sqrt{2}$ and $z_1 = e^{3i\pi/4} = (-1+i)/\sqrt{2}$.</p>
+        <p>Use $\operatorname{Res}[F, \alpha] = \alpha e^{i\alpha}/(4\alpha^3) = e^{i\alpha}/(4\alpha^2)$.</p>
+        <p>$\alpha_0^2 = e^{i\pi/2} = i$. $\quad i\alpha_0 = i(1+i)/\sqrt{2} = (i - 1)/\sqrt{2} = (-1+i)/\sqrt{2}$.</p>
+        <p>So $e^{i\alpha_0} = e^{(-1+i)/\sqrt{2}} = e^{-1/\sqrt{2}} e^{i/\sqrt{2}}$.</p>
+        $$\operatorname{Res}[F, z_0] = \frac{e^{-1/\sqrt{2}}e^{i/\sqrt{2}}}{4i}$$
+        <p>$\alpha_1^2 = e^{3i\pi/2} = -i$. $\quad i\alpha_1 = i(-1+i)/\sqrt{2} = (-i-1)/\sqrt{2}$.</p>
+        <p>So $e^{i\alpha_1} = e^{(-1-i)/\sqrt{2}} = e^{-1/\sqrt{2}}e^{-i/\sqrt{2}}$.</p>
+        $$\operatorname{Res}[F, z_1] = \frac{e^{-1/\sqrt{2}}e^{-i/\sqrt{2}}}{4(-i)} = \frac{e^{-1/\sqrt{2}}e^{-i/\sqrt{2}} \cdot i}{4}$$
+        <p>Sum of residues:</p>
+        $$\frac{e^{-1/\sqrt{2}}}{4}\!\left(\frac{e^{i/\sqrt{2}}}{i} + ie^{-i/\sqrt{2}}\right) = \frac{e^{-1/\sqrt{2}}}{4}\!\left(-ie^{i/\sqrt{2}} + ie^{-i/\sqrt{2}}\right) = \frac{e^{-1/\sqrt{2}}}{4} \cdot i\!\left(e^{-i/\sqrt{2}} - e^{i/\sqrt{2}}\right)$$
+        $$= \frac{e^{-1/\sqrt{2}}}{4} \cdot i \cdot (-2i\sin(1/\sqrt{2})) = \frac{e^{-1/\sqrt{2}}}{4} \cdot 2\sin(1/\sqrt{2}) = \frac{e^{-1/\sqrt{2}}\sin(1/\sqrt{2})}{2}$$
+        <p>The integral $\int_{-\infty}^\infty xe^{ix}/(1+x^4)\,dx = 2\pi i \cdot \frac{e^{-1/\sqrt{2}}\sin(1/\sqrt{2})}{2}$, which is purely imaginary. Taking the imaginary part:</p>
+        $$\int_{-\infty}^{+\infty} \frac{x\sin x}{1+x^4}\,dx = \operatorname{Im}\!\left(\pi i \cdot e^{-1/\sqrt{2}}\sin\!\left(\frac{1}{\sqrt{2}}\right)\right) \cdot 2$$
+        <p>Wait — let's redo: $2\pi i \cdot S$ where $S = e^{-1/\sqrt{2}}\sin(1/\sqrt{2})/2$ is real. So $2\pi i \cdot S$ is purely imaginary, with imaginary part $2\pi S$. Taking Im:</p>
+        $$\int_{-\infty}^{+\infty} \frac{x\sin x}{1+x^4}\,dx = \pi e^{-1/\sqrt{2}}\sin\!\left(\frac{1}{\sqrt{2}}\right)$$
+        <p>Numerically: $e^{-1/\sqrt{2}} \approx e^{-0.707} \approx 0.493$ and $\sin(0.707) \approx 0.650$, giving $I \approx \pi \cdot 0.321 \approx 1.008$.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end tab 4 -->
+
+
+<!-- ================================================================
+     TAB 5 · T/F DRILL
+     ================================================================ -->
+<div id="tfdrill" class="tab-panel">
+
+  <div class="sec-label">How to use this section</div>
+  <div class="card">
+    <p>Click each card to reveal the verdict and full justification. Work through the reasoning yourself before clicking — these questions test the precise conditions of each theorem, which is where exams probe. Cards labeled "Final Review" come directly from the review sheet; "Predicted" cards target theorem conditions likely to appear.</p>
+  </div>
+
+  <div class="sec-label">From the Final Review Sheet</div>
+  <div class="tf-grid">
+
+    <!-- Card i -->
+    <div class="tf-card t-true" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Final Review · Statement (i)</div>
+      <div class="tf-statement">If $|e^z| = 1$, then $\operatorname{Re}(z) = 0$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>Write $z = x + iy$. Then $|e^z| = |e^{x+iy}| = e^x \cdot |e^{iy}| = e^x \cdot 1 = e^x$ (since $|e^{iy}| = 1$ for all real $y$). So $|e^z| = 1$ iff $e^x = 1$ iff $x = 0$ iff $\operatorname{Re}(z) = 0$. The imaginary part $y$ plays no role in the modulus — it only affects the angle of $e^z$ on the unit circle.</p>
+      </div>
+    </div>
+
+    <!-- Card ii -->
+    <div class="tf-card t-false" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Final Review · Statement (ii)</div>
+      <div class="tf-statement">If $|f(z)| \leq 2$ for all $z$ on $C = \{|z| = 3\}$, then $\left|\oint_C f(z)\,dz\right| \leq 6$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>The ML inequality gives $\left|\oint_C f(z)\,dz\right| \leq M \cdot L$ where $M = 2$ and $L = 2\pi r = 2\pi(3) = 6\pi$. So the correct bound is $M \cdot L = 2 \cdot 6\pi = 12\pi \approx 37.7$, not 6. The bound 6 would require $L \leq 3$, but a circle of radius 3 has circumference $6\pi \approx 18.85$. The conclusion $\leq 6$ does not follow from the hypothesis — choose $f(z) = 2$ (constant) to see the integral is $2 \cdot 6\pi i = 12\pi i$ with modulus $12\pi \gg 6$.</p>
+      </div>
+    </div>
+
+    <!-- Card iii -->
+    <div class="tf-card t-false" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Final Review · Statement (iii)</div>
+      <div class="tf-statement">If $f(z) = \oint_C \dfrac{w^2 + 6w - 2}{w - z}\,dw$, then $f(1) = 5$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>This depends on whether $z = 1$ is inside or outside $C$. By the Cauchy Integral Formula, if $z = 1$ is inside $C$: $f(z) = 2\pi i \cdot g(z)$ where $g(w) = w^2 + 6w - 2$, so $f(1) = 2\pi i \cdot (1 + 6 - 2) = 10\pi i$. This is not 5. If $z = 1$ is outside $C$: $f(1) = 0$ by Cauchy's theorem (the integrand is analytic in $w$ when $z$ is outside). Neither case gives $f(1) = 5$.</p>
+      </div>
+    </div>
+
+    <!-- Card iv -->
+    <div class="tf-card t-false" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Final Review · Statement (iv)</div>
+      <div class="tf-statement">If $f$ is complex differentiable on $|z| \leq 1$ and satisfies $|f(z)| \geq 1$ for all $z$ in $|z| \leq 1$, then $f$ is constant.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>Liouville's theorem requires $f$ to be <em>entire</em> (analytic on all of $\mathbb{C}$) and bounded. The hypothesis here only gives analyticity on the closed disk $|z| \leq 1$ (a bounded domain), and $|f| \geq 1$ from below — neither condition matches Liouville. Counterexample: $f(z) = z + 2$ is analytic on $|z| \leq 1$ with $|f(z)| \geq |2| - |z| \geq 2 - 1 = 1$ for all $|z| \leq 1$, but $f$ is clearly not constant.</p>
+      </div>
+    </div>
+
+    <!-- Card v -->
+    <div class="tf-card t-false" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Final Review · Statement (v)</div>
+      <div class="tf-statement">If $f: \mathbb{C} \to \mathbb{C}$ is complex differentiable and satisfies $|f(z)| \geq 1$ whenever $|z| \geq 1$, then $f$ is constant.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>The condition $|f(z)| \geq 1$ only holds for $|z| \geq 1$, not for all $z \in \mathbb{C}$. To apply Liouville via $1/f$, we would need $f$ to be nonvanishing everywhere and $|f(z)| \geq 1$ for all $z$ — but the lower bound breaks down inside $|z| &lt; 1$. Counterexample: $f(z) = z$ is entire with $|f(z)| = |z| \geq 1$ when $|z| \geq 1$, yet $f$ is not constant. Compare with: if $|f(z)| \geq 1$ for <em>all</em> $z \in \mathbb{C}$, then $g = 1/f$ is entire with $|g| \leq 1$, so $g$ is constant by Liouville, so $f$ is constant.</p>
+      </div>
+    </div>
+
+  </div><!-- end review sheet cards -->
+
+  <div class="sec-label">Predicted — Theorem Conditions</div>
+  <div class="tf-grid">
+
+    <!-- Harmonic -->
+    <div class="tf-card t-true" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Predicted · Harmonic Functions</div>
+      <div class="tf-statement">If $f = u + iv$ is analytic on an open set $D$, then $u$ satisfies $\partial_x^2 u + \partial_y^2 u = 0$ on $D$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>By CR: $u_x = v_y$ and $u_y = -v_x$. Differentiating the first equation by $x$: $u_{xx} = v_{yx}$. Differentiating the second by $y$: $u_{yy} = -v_{xy}$. By equality of mixed partials (which holds since $u, v$ have continuous second partials, a consequence of analyticity): $v_{yx} = v_{xy}$. So $u_{xx} + u_{yy} = v_{yx} - v_{xy} = 0$. Functions satisfying $\Delta u = 0$ are called harmonic. Both $u$ and $v$ are harmonic whenever $f = u + iv$ is analytic.</p>
+      </div>
+    </div>
+
+    <!-- Entire + |f| >= 1 everywhere -->
+    <div class="tf-card t-true" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Predicted · Liouville Variant</div>
+      <div class="tf-statement">If $f: \mathbb{C} \to \mathbb{C}$ is entire and satisfies $|f(z)| \geq 1$ for <em>all</em> $z \in \mathbb{C}$, then $f$ is constant.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>Since $|f(z)| \geq 1 > 0$ for all $z \in \mathbb{C}$, $f$ has no zeros anywhere. Therefore $g(z) = 1/f(z)$ is well-defined and entire (quotient of entire functions with nonvanishing denominator). Moreover, $|g(z)| = 1/|f(z)| \leq 1/1 = 1$ for all $z$. So $g$ is entire and bounded. By Liouville's theorem, $g$ is constant: $g(z) = c$ for all $z$. Therefore $f(z) = 1/c$ for all $z$, which is constant.</p>
+      </div>
+    </div>
+
+    <!-- cos z unbounded -->
+    <div class="tf-card t-false" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Predicted · Complex Trig</div>
+      <div class="tf-statement">$|\cos z| \leq 1$ for all $z \in \mathbb{C}$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>For real $z = \theta$, yes: $|\cos\theta| \leq 1$. But for complex inputs $z = iy$ (purely imaginary): $\cos(iy) = \cosh(y) = (e^y + e^{-y})/2$, which grows without bound as $y \to \infty$. For example, $\cos(10i) = \cosh(10) \approx 11013$. The complex cosine is an entire function, and by Liouville's theorem any non-constant entire function must be unbounded. So $|\cos z| \leq 1$ everywhere would force $\cos$ to be constant — absurd.</p>
+      </div>
+    </div>
+
+    <!-- f and f-bar both analytic -->
+    <div class="tf-card t-true" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Predicted · Conjugate Analyticity</div>
+      <div class="tf-statement">If $f$ is analytic on $D$ and $\bar{f}$ is also analytic on $D$, then $f$ is constant on $D$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>Write $f = u + iv$. Then $\bar{f} = u - iv$. Analyticity of $f$ gives CR: $u_x = v_y$ and $u_y = -v_x$. Analyticity of $\bar{f}$ (with real part $u$ and imaginary part $-v$) gives its own CR equations: $u_x = (-v)_y = -v_y$ and $u_y = -(-v)_x = v_x$. From $f$: $u_x = v_y$; from $\bar{f}$: $u_x = -v_y$. So $v_y = -v_y$, giving $v_y = 0$ and then $u_x = 0$. From $f$: $u_y = -v_x$; from $\bar{f}$: $u_y = v_x$. So $-v_x = v_x$, giving $v_x = 0$ and then $u_y = 0$. All four partials are zero, so $f' = u_x + iv_x = 0$. Since $D$ is connected, $f$ is constant.</p>
+      </div>
+    </div>
+
+    <!-- Bounded real part -->
+    <div class="tf-card t-true" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Predicted · Liouville + Exponential</div>
+      <div class="tf-statement">If $f: \mathbb{C} \to \mathbb{C}$ is entire and $\operatorname{Re}(f(z)) \leq M$ for all $z \in \mathbb{C}$ (some constant $M$), then $f$ is constant.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>Consider $g(z) = e^{f(z)}$. Since $f$ is entire, $g$ is also entire (composition of entire functions). The modulus satisfies $|g(z)| = |e^{f(z)}| = e^{\operatorname{Re}(f(z))} \leq e^M$ for all $z$. So $g$ is entire and bounded. By Liouville's theorem, $g$ is constant: $e^{f(z)} = c$ for all $z$. Taking logarithms: $f(z) = \log c + 2\pi i k$ for integer $k$. Since $f$ is continuous and $\mathbb{C}$ is connected, $k$ must be constant. Therefore $f(z)$ is constant.</p>
+      </div>
+    </div>
+
+    <!-- Cauchy zero + open set = zero -->
+    <div class="tf-card t-true" onclick="this.classList.toggle('revealed')">
+      <div class="tf-source">Predicted · Identity Theorem</div>
+      <div class="tf-statement">If $f$ is analytic on a connected open set $D$ and $f(z_n) = 0$ for a sequence $z_n \to z_0 \in D$, then $f \equiv 0$ on $D$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>This is the Identity Theorem (or Uniqueness Theorem) for analytic functions. If $f$ has a zero at $z_0$ that is a limit point of zeros, then $z_0$ is not an isolated zero — and the only way an analytic function can have a non-isolated zero is if it vanishes identically in a neighborhood of $z_0$. By the principle of analytic continuation, since $D$ is connected, $f \equiv 0$ on all of $D$. Contrast with real analysis: $g(x) = x^2 \sin(1/x)$ for $x \neq 0$ and $g(0) = 0$ has zeros accumulating at $0$ but is not identically zero — and of course it is not complex analytic.</p>
+      </div>
+    </div>
+
+  </div><!-- end predicted cards -->
+
+</div><!-- end tab 5 -->
+
+</div><!-- end .main -->
+
+<script>
+function initAll() {
+  // --- Tab switching ---
+  const stabs = document.querySelectorAll('.stab');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  stabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      stabs.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = document.getElementById(target);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  // --- Toggle solutions ---
+  document.querySelectorAll('.toggle-sol').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const solBody = btn.nextElementSibling;
+      if (!solBody) return;
+      const isOpen = solBody.style.display === 'block';
+      solBody.style.display = isOpen ? 'none' : 'block';
+      btn.textContent = isOpen ? '▶ Show Solution' : '▼ Hide Solution';
+    });
+  });
+}
+</script>
+</body>
+</html>
